@@ -52,6 +52,45 @@ app.get(`/collectibles/:index`,function(req,res){
 })
 
 
+  const shoes = [
+      { name: "Birkenstocks", price: 50, type: "sandal" },
+      { name: "Air Jordans", price: 500, type: "sneaker" },
+      { name: "Air Mahomeses", price: 501, type: "sneaker" },
+      { name: "Utility Boots", price: 20, type: "boot" },
+      { name: "Velcro Sandals", price: 15, type: "sandal" },
+      { name: "Jet Boots", price: 1000, type: "boot" },
+      { name: "Fifty-Inch Heels", price: 175, type: "heel" }
+  ];
+
+
+app.get('/shoes', function(req, res){
+    const minPrice = req.query['min-price']
+    const maxPrice = req.query['max-price']
+    const shoesType = req.query.type
+
+    let filteredshoes = shoes
+
+    if (shoesType) {
+        filteredshoes = filteredshoes.filter(function(item){
+            return item.type === shoesType
+        })
+    }
+
+    if (minPrice) {
+        filteredshoes = filteredshoes.filter(function(item){
+            return item.price >= Number(minPrice) 
+        })
+    }
+
+    if (maxPrice) {
+        filteredshoes = filteredshoes.filter(function(item){
+            return item.price <= Number(maxPrice) 
+        })
+    }
+
+    res.send(filteredshoes)
+})
+
 
 app.listen(3000, function(){
     console.log('Listening on port 3000')
